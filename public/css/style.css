@@ -1,0 +1,222 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap");
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Poppins", system-ui, sans-serif;
+}
+
+.font-heading {
+  font-family: "Poppins", system-ui, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+@keyframes sos-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 20px rgba(255, 71, 87, 0);
+  }
+}
+
+.sos-pulsing {
+  animation: sos-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes sos-activated {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 30px rgba(255, 71, 87, 0);
+  }
+}
+
+.sos-activated {
+  animation: sos-activated 0.8s ease-in-out infinite;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fade-in-up 0.4s ease-out forwards;
+}
+
+.page-hidden {
+  display: none !important;
+}
+
+.aimea-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(10, 15, 30, 0.65);
+  backdrop-filter: blur(5px);
+  animation: popup-fade-in 0.2s ease-out;
+}
+
+.aimea-popup {
+  width: min(100%, 420px);
+  padding: 1.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  animation: popup-scale-in 0.22s ease-out;
+}
+
+.dark .aimea-popup {
+  border-color: #374151;
+  background: #272626;
+}
+
+.aimea-popup-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto 1rem;
+  border-radius: 999px;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.aimea-popup-success .aimea-popup-icon {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.aimea-popup-error .aimea-popup-icon {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+.aimea-popup-info .aimea-popup-icon {
+  color: #0078ff;
+  background: #dbeafe;
+}
+
+.aimea-popup-title {
+  margin-bottom: 0.5rem;
+  color: #1a1a2e;
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.dark .aimea-popup-title {
+  color: #fff;
+}
+
+.aimea-popup-message {
+  color: #6b7280;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.dark .aimea-popup-message {
+  color: #d1d5db;
+}
+
+.aimea-popup-close {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  color: #fff;
+  background: #0078ff;
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.aimea-popup-close:hover {
+  background: #0b57d0;
+}
+
+@keyframes popup-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popup-scale-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.nav-link-active {
+  background: #eef4ff;
+  color: #0078ff;
+}
+
+.dark .nav-link-active {
+  background: rgba(0, 120, 255, 0.2);
+  color: #60a5fa;
+}
+
+.nav-link-danger-active {
+  background: #ff4757;
+  color: white;
+}

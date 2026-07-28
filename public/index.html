@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AIMEA — AI Medical Emergency Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { darkMode: "class" };
+    </script>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="min-h-screen bg-[#F8F9FA] dark:bg-[#1D1F29] transition-colors duration-200 flex flex-col">
+    <div
+      id="maintenance-banner"
+      class="page-hidden bg-amber-500 text-amber-950 text-center text-sm py-2 px-4 font-medium"
+      role="status"
+    >
+      Platform maintenance in progress. Some features are temporarily unavailable.
+    </div>
+    <nav
+      id="site-nav"
+      class="sticky top-0 z-50 bg-white/95 dark:bg-[#1D1F29]/95 backdrop-blur-md border-b border-gray-100 dark:border-gray-800/60 shadow-sm shadow-gray-100/50 dark:shadow-black/20"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <button type="button" data-nav="home" class="flex items-center gap-2 group nav-logo">
+            <div class="w-8 h-8 bg-[#0078FF] rounded-lg flex items-center justify-center shadow-sm text-white" id="nav-logo-icon"></div>
+            <span class="font-heading font-bold text-lg tracking-tight">
+              <span class="text-[#0078FF]">AI</span>
+              <span class="text-[#1a1a2e] dark:text-white">MEA</span>
+            </span>
+          </button>
+          <div class="hidden md:flex items-center gap-1" id="nav-desktop"></div>
+          <div class="flex items-center gap-2" id="nav-auth-actions">
+            <button
+              type="button"
+              data-nav="auth"
+              id="nav-sign-in-btn"
+              class="hidden md:flex items-center px-4 py-2 bg-[#0078FF] hover:bg-[#0B57D0] text-white rounded-xl text-sm font-semibold transition-colors shadow-sm"
+            >
+              Sign In
+            </button>
+            <button
+              type="button"
+              id="theme-toggle"
+              class="w-9 h-9 flex items-center justify-center rounded-xl bg-gray-100 dark:bg-gray-800/80 text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+              aria-label="Toggle dark mode"
+            ></button>
+            <button
+              type="button"
+              id="mobile-menu-btn"
+              class="md:hidden w-9 h-9 flex items-center justify-center rounded-xl bg-gray-100 dark:bg-gray-800/80 text-gray-500 dark:text-gray-400"
+              aria-label="Toggle menu"
+            ></button>
+          </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden pb-4 border-t border-gray-100 dark:border-gray-800 pt-3 space-y-1 page-hidden"></div>
+      </div>
+    </nav>
+
+    <main id="app-main" class="flex-1"></main>
+
+    <footer id="site-footer" class="bg-[#0D1B3E] dark:bg-[#0A0F1E] text-white mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+          <div class="md:col-span-2">
+            <div class="flex items-center gap-2 mb-4">
+              <div class="w-9 h-9 bg-[#0078FF] rounded-xl flex items-center justify-center text-white" id="footer-logo-icon"></div>
+              <span class="font-heading font-bold text-xl">
+                <span class="text-[#60A5FA]">AI</span>
+                <span class="text-white">MEA</span>
+              </span>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed max-w-xs">
+              AI-powered emergency medical assistance, available 24/7. Instant guidance when every second matters.
+            </p>
+            <div class="flex gap-3 mt-5 flex-wrap">
+              <a href="tel:+233542900630" class="flex items-center gap-2 text-xs text-gray-400 hover:text-white">
+                <span id="footer-phone-icon" class="text-[#60A5FA]"></span>
+                +233 54 290 0630
+              </a>
+              <a href="mailto:help@aimea.ai" class="flex items-center gap-2 text-xs text-gray-400 hover:text-white">
+                <span id="footer-email-icon" class="text-[#60A5FA]"></span>
+                help@aimea.ai
+              </a>
+            </div>
+            <p class="text-xs text-gray-500 mt-3">Accra, Ghana</p>
+          </div>
+          <div>
+            <p class="font-heading font-semibold text-sm text-white mb-4">Platform</p>
+            <ul class="space-y-2.5" id="footer-links"></ul>
+          </div>
+          <div>
+            <p class="font-heading font-semibold text-sm text-white mb-4">Ghana Emergency Lines</p>
+            <ul class="space-y-2.5 text-sm">
+              <li><a href="tel:112" class="text-[#60A5FA] font-medium hover:text-white">112</a><p class="text-xs text-gray-500">General Emergency</p></li>
+              <li><a href="tel:193" class="text-[#60A5FA] font-medium hover:text-white">193</a><p class="text-xs text-gray-500">National Ambulance Service</p></li>
+              <li><a href="tel:192" class="text-[#60A5FA] font-medium hover:text-white">192</a><p class="text-xs text-gray-500">Ghana National Fire Service</p></li>
+              <li><a href="tel:191" class="text-[#60A5FA] font-medium hover:text-white">191</a><p class="text-xs text-gray-500">Ghana Police Service</p></li>
+            </ul>
+          </div>
+        </div>
+        <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p class="text-xs text-gray-500">© 2026 AIMEA Ghana. All rights reserved.</p>
+          <div class="flex items-center gap-1 text-xs text-gray-600">
+            <span id="footer-pin-icon" class="text-[#FF4757]"></span>
+            <span>Not a substitute for professional medical advice. Call 112 or 193 in a life-threatening emergency.</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

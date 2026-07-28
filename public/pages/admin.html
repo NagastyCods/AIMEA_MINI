@@ -1,0 +1,159 @@
+<div class="bg-[#F8F9FA] dark:bg-[#1D1F29] min-h-[calc(100vh-64px)]">
+
+  <!-- Login gate -->
+  <div id="admin-login-screen" class="min-h-[calc(100vh-64px)] flex items-center justify-center px-4 py-12 bg-gradient-to-br from-[#1a1a2e] via-[#16213e] to-[#0f3460]">
+    <div class="w-full max-w-md">
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center justify-center w-14 h-14 bg-[#0078FF] rounded-2xl mb-4 shadow-lg">
+          <svg class="text-white" width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+        </div>
+        <h1 class="font-heading font-bold text-2xl text-white mb-1">AIMEA Admin</h1>
+        <p class="text-gray-400 text-sm">Platform administration &amp; monitoring</p>
+      </div>
+      <form id="admin-login-form" class="bg-white dark:bg-[#272626] rounded-3xl p-8 shadow-2xl border border-gray-100 dark:border-gray-700/50 space-y-4">
+        <div>
+          <label for="admin-password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Admin password</label>
+          <input type="password" id="admin-password" autocomplete="current-password" placeholder="Enter admin password" class="w-full px-4 py-3 bg-gray-50 dark:bg-[#1D1F29] border border-gray-200 dark:border-gray-700 rounded-xl text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0078FF]/30 focus:border-[#0078FF]" />
+        </div>
+        <p id="admin-login-error" class="text-xs text-[#FF4757] page-hidden"></p>
+        <button type="submit" id="admin-login-submit" class="w-full py-3.5 bg-[#0078FF] hover:bg-[#0B57D0] text-white rounded-xl font-heading font-semibold text-sm">Sign in to Admin</button>
+        <p class="text-xs text-gray-400 text-center">Set <code class="text-[#0078FF]">ADMIN_PASSWORD</code> in your server <code class="text-gray-500">.env</code> file.</p>
+      </form>
+      <p class="text-center mt-5">
+        <button type="button" data-nav="home" class="text-sm text-[#60A5FA] hover:text-[#93C5FD]">← Back to site</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="admin-dashboard" class="page-hidden">
+    <div class="bg-gradient-to-br from-[#1a1a2e] via-[#0D1B3E] to-[#0078FF] py-10 px-4">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+        <div>
+          <p class="text-blue-300 text-xs font-semibold uppercase tracking-widest mb-2">Administration</p>
+          <h1 class="font-heading font-bold text-3xl sm:text-4xl text-white mb-1">Platform Admin Dashboard</h1>
+          <p class="text-blue-200 text-sm">System health, usage metrics &amp; support inbox · <span id="admin-last-sync">—</span></p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" id="admin-refresh" class="flex items-center gap-2 px-4 py-2.5 bg-white/15 hover:bg-white/25 border border-white/25 text-white rounded-xl text-sm font-medium">Refresh</button>
+          <button type="button" data-nav="dashboard" class="flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white rounded-xl text-sm font-medium">Ops Dashboard</button>
+          <button type="button" id="admin-logout" class="flex items-center gap-2 px-4 py-2.5 bg-[#FF4757] hover:bg-[#D32F2F] text-white rounded-xl text-sm font-medium">Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <!-- System status -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4" id="admin-status-cards">
+        <div class="bg-white dark:bg-[#272626] rounded-2xl p-5 border border-gray-100 dark:border-gray-800">
+          <p class="text-xs text-gray-500 mb-1">OpenAI API</p>
+          <p id="admin-status-openai" class="font-heading font-bold text-lg text-gray-400">—</p>
+        </div>
+        <div class="bg-white dark:bg-[#272626] rounded-2xl p-5 border border-gray-100 dark:border-gray-800">
+          <p class="text-xs text-gray-500 mb-1">OpenStreetMap</p>
+          <p id="admin-status-osm" class="font-heading font-bold text-lg text-[#28A745]">Online</p>
+        </div>
+        <div class="bg-white dark:bg-[#272626] rounded-2xl p-5 border border-gray-100 dark:border-gray-800">
+          <p class="text-xs text-gray-500 mb-1">Server uptime</p>
+          <p id="admin-uptime" class="font-heading font-bold text-lg text-[#0078FF]">—</p>
+        </div>
+        <div class="bg-white dark:bg-[#272626] rounded-2xl p-5 border border-gray-100 dark:border-gray-800">
+          <p class="text-xs text-gray-500 mb-1">Maintenance mode</p>
+          <p id="admin-maintenance-label" class="font-heading font-bold text-lg text-[#28A745]">Off</p>
+        </div>
+      </div>
+
+      <!-- Usage stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-4" id="admin-stats-row">
+        <div class="bg-blue-50 dark:bg-blue-900/20 rounded-2xl p-4 border border-blue-100/50 dark:border-blue-900/30">
+          <p id="admin-stat-chat" class="font-heading font-bold text-2xl text-[#0078FF]">0</p>
+          <p class="text-xs text-gray-500 mt-1">AI chats</p>
+        </div>
+        <div class="bg-green-50 dark:bg-green-900/20 rounded-2xl p-4 border border-green-100/50 dark:border-green-900/30">
+          <p id="admin-stat-contact" class="font-heading font-bold text-2xl text-[#28A745]">0</p>
+          <p class="text-xs text-gray-500 mt-1">Contact msgs</p>
+        </div>
+        <div class="bg-orange-50 dark:bg-orange-900/20 rounded-2xl p-4 border border-orange-100/50 dark:border-orange-900/30">
+          <p id="admin-stat-hospitals" class="font-heading font-bold text-2xl text-orange-600 dark:text-orange-400">0</p>
+          <p class="text-xs text-gray-500 mt-1">Hospital searches</p>
+        </div>
+        <div class="bg-purple-50 dark:bg-purple-900/20 rounded-2xl p-4 border border-purple-100/50 dark:border-purple-900/30">
+          <p id="admin-stat-logins" class="font-heading font-bold text-2xl text-purple-600 dark:text-purple-400">0</p>
+          <p class="text-xs text-gray-500 mt-1">Sign-ins</p>
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-4 border border-gray-100 dark:border-gray-700 col-span-2 sm:col-span-1">
+          <p id="admin-stat-registrations" class="font-heading font-bold text-2xl text-gray-700 dark:text-gray-300">0</p>
+          <p class="text-xs text-gray-500 mt-1">Registrations</p>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+        <!-- Activity log -->
+        <div class="lg:col-span-2 bg-white dark:bg-[#272626] rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden">
+          <div class="px-6 py-5 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
+            <h2 class="font-heading font-semibold text-base text-[#1a1a2e] dark:text-white">Activity log</h2>
+            <span id="admin-activity-count" class="text-xs text-gray-400">0 events</span>
+          </div>
+          <div id="admin-activity-list" class="divide-y divide-gray-50 dark:divide-gray-800 max-h-[420px] overflow-y-auto"></div>
+        </div>
+
+        <!-- Platform controls -->
+        <div class="bg-white dark:bg-[#272626] rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm p-6 space-y-4">
+          <h2 class="font-heading font-semibold text-base text-[#1a1a2e] dark:text-white">Platform controls</h2>
+          <label class="flex items-center justify-between gap-3 py-2">
+            <span class="text-sm text-gray-700 dark:text-gray-300">Maintenance mode</span>
+            <input type="checkbox" id="admin-toggle-maintenance" class="w-5 h-5 rounded border-gray-300 text-[#0078FF] focus:ring-[#0078FF]" />
+          </label>
+          <label class="flex items-center justify-between gap-3 py-2">
+            <span class="text-sm text-gray-700 dark:text-gray-300">AI chat enabled</span>
+            <input type="checkbox" id="admin-toggle-ai" class="w-5 h-5 rounded border-gray-300 text-[#0078FF] focus:ring-[#0078FF]" checked />
+          </label>
+          <label class="flex items-center justify-between gap-3 py-2">
+            <span class="text-sm text-gray-700 dark:text-gray-300">Emergency SOS enabled</span>
+            <input type="checkbox" id="admin-toggle-sos" class="w-5 h-5 rounded border-gray-300 text-[#0078FF] focus:ring-[#0078FF]" checked />
+          </label>
+          <button type="button" id="admin-save-settings" class="w-full py-2.5 bg-[#0078FF] hover:bg-[#0B57D0] text-white rounded-xl text-sm font-heading font-semibold">Save settings</button>
+          <p id="admin-settings-msg" class="text-xs text-[#28A745] text-center page-hidden">Settings saved</p>
+        </div>
+      </div>
+
+      <!-- Injury image review -->
+      <div class="bg-white dark:bg-[#272626] rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden">
+        <div class="px-6 py-5 border-b border-gray-100 dark:border-gray-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="font-heading font-semibold text-base text-[#1a1a2e] dark:text-white">Injury image review</h2>
+            <p class="text-xs text-gray-500 mt-1">Medical images shared with explicit consent. Images expire automatically after 30 days.</p>
+          </div>
+          <span id="admin-upload-count" class="text-xs text-gray-400">0 images</span>
+        </div>
+        <div id="admin-upload-gallery" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 p-6">
+          <p class="text-sm text-gray-400 sm:col-span-2 lg:col-span-3 text-center py-6">No injury images uploaded.</p>
+        </div>
+      </div>
+
+      <!-- Contact inbox -->
+      <div class="bg-white dark:bg-[#272626] rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden">
+        <div class="px-6 py-5 border-b border-gray-100 dark:border-gray-800">
+          <h2 class="font-heading font-semibold text-base text-[#1a1a2e] dark:text-white">Contact inbox</h2>
+          <p class="text-xs text-gray-500 mt-1">Messages submitted through the contact form</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-gray-50 dark:bg-[#1D1F29] text-left text-xs text-gray-500 uppercase tracking-wide">
+              <tr>
+                <th class="px-6 py-3 font-medium">When</th>
+                <th class="px-6 py-3 font-medium">From</th>
+                <th class="px-6 py-3 font-medium">Subject</th>
+                <th class="px-6 py-3 font-medium">Status</th>
+              </tr>
+            </thead>
+            <tbody id="admin-inbox-body" class="divide-y divide-gray-100 dark:divide-gray-800"></tbody>
+          </table>
+        </div>
+        <p id="admin-inbox-empty" class="text-sm text-gray-400 text-center py-10 page-hidden">No contact messages yet.</p>
+      </div>
+    </div>
+  </div>
+</div>

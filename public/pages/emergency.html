@@ -1,0 +1,223 @@
+<div class="bg-[#F8F9FA] dark:bg-[#1D1F29] min-h-[calc(100vh-64px)]">
+
+  <!-- Hero Banner -->
+  <div class="bg-gradient-to-br from-[#D32F2F] via-[#FF4757] to-[#FF6B6B] py-10 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div>
+        <p class="text-red-200 text-xs font-semibold uppercase tracking-widest mb-2">Emergency Center</p>
+        <h1 class="font-['Poppins'] font-700 text-3xl sm:text-4xl text-white mb-2">Fast AI Medical Assistance</h1>
+        <p class="text-red-100 text-sm max-w-md">Activate SOS, dispatch ambulance, and get AI-guided emergency care in seconds.</p>
+      </div>
+      <div id="sos-status-card" class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl px-6 py-4 text-center min-w-[180px]">
+        <div id="sos-status-dot" class="w-3 h-3 rounded-full mx-auto mb-2 bg-green-400 animate-pulse"></div>
+        <p class="font-['Poppins'] font-600 text-white text-sm">Emergency Status</p>
+        <p id="sos-status-text" class="text-xs font-semibold mt-1 text-green-300">Standby — Inactive</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid lg:grid-cols-3 gap-6">
+
+    <!-- Left column -->
+    <div class="lg:col-span-2 space-y-5">
+
+      <!-- Quick Actions -->
+      <div class="bg-white dark:bg-[#272626] rounded-3xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm">
+        <h2 class="font-['Poppins'] font-600 text-base text-[#1a1a2e] dark:text-white mb-5 flex items-center gap-2">
+          <svg class="text-[#FF4757] shrink-0" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+          </svg>
+          Quick Action Center
+        </h2>
+
+        <div id="emergency-sos-disabled" class="page-hidden mb-4 p-3 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-200 text-center">
+          Emergency SOS is temporarily disabled by the platform administrator.
+        </div>
+
+        <!-- SOS Button -->
+        <div id="emergency-sos-controls" class="flex flex-col items-center mb-6">
+          <div class="relative select-none mb-4">
+            <svg id="sos-ring" width="136" height="136" class="absolute inset-0 pointer-events-none" style="transform: rotate(-90deg)" aria-hidden="true">
+              <circle cx="68" cy="68" r="52" fill="none" stroke="#FFE0E0" stroke-width="5"></circle>
+              <circle id="sos-ring-progress" cx="68" cy="68" r="52" fill="none" stroke="#FF4757" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 326.73"></circle>
+            </svg>
+            <button
+              type="button"
+              id="sos-button"
+              class="relative w-[136px] h-[136px] rounded-full flex flex-col items-center justify-center text-white font-['Poppins'] select-none cursor-pointer transition-all active:scale-95 bg-[#FF4757] hover:bg-[#D32F2F]"
+              style="-webkit-user-select: none; touch-action: none;"
+            >
+              <svg class="mb-1 shrink-0" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+              <span id="sos-button-label" class="font-700 text-sm leading-tight">SOS</span>
+              <span id="sos-button-hint" class="text-[10px] text-red-200 mt-0.5">Hold 3 seconds</span>
+            </button>
+          </div>
+
+          <div id="sos-active-panel" class="w-full bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800/50 rounded-2xl p-4 text-center fade-in-up page-hidden">
+            <p class="font-['Poppins'] font-600 text-sm text-[#2E7D32] dark:text-green-300 mb-1">SOS Alert Sent</p>
+            <p class="text-xs text-green-600 dark:text-green-400">Emergency contacts notified · Location shared · Ambulance dispatched</p>
+            <button type="button" id="sos-cancel" class="mt-2 text-xs text-gray-500 underline">Cancel SOS</button>
+          </div>
+
+          <p class="text-xs text-gray-400 dark:text-gray-500 text-center max-w-xs">
+            Hold the SOS button for 3 seconds to activate emergency alert and share your live location.
+          </p>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="grid sm:grid-cols-2 gap-3">
+          <button
+            type="button"
+            id="ambulance-btn"
+            class="flex items-center justify-center gap-2.5 py-3.5 rounded-2xl font-['Poppins'] font-600 text-sm transition-all bg-[#FF4757] hover:bg-[#D32F2F] text-white shadow-sm shadow-red-200 dark:shadow-red-900/30"
+          >
+            <svg class="shrink-0" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L2 12h3v9h6v-6h2v6h6v-9h3L12 3z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6M12 9v6"/>
+            </svg>
+            Request Ambulance
+          </button>
+          <a
+            href="tel:911"
+            class="flex items-center justify-center gap-2.5 py-3.5 bg-[#0D47A1] hover:bg-[#0B57D0] text-white rounded-2xl font-['Poppins'] font-600 text-sm transition-colors"
+          >
+            <svg class="shrink-0" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 7V5z"/>
+            </svg>
+            Call Emergency Team
+          </a>
+        </div>
+      </div>
+
+      <!-- Live Location -->
+      <div class="bg-white dark:bg-[#272626] rounded-3xl p-5 border border-gray-100 dark:border-gray-800 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-['Poppins'] font-600 text-base text-[#1a1a2e] dark:text-white flex items-center gap-2">
+            <svg class="text-[#0078FF] shrink-0" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+            </svg>
+            Live Location
+          </h2>
+          <span id="gps-status-wrap" class="flex items-center gap-1.5 text-xs text-green-600 dark:text-green-400 font-medium">
+            <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+            <span id="gps-status-text">GPS Active</span>
+          </span>
+        </div>
+        <div class="bg-[#EEF4FF] dark:bg-[#1D1F29] rounded-2xl p-4 flex items-center gap-4">
+          <div class="w-10 h-10 bg-[#0078FF] rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="text-white" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <div>
+            <p id="location-address" class="font-semibold text-sm text-[#1a1a2e] dark:text-white">Acquiring location…</p>
+            <p id="location-coords" class="text-xs text-gray-500 dark:text-gray-400">Waiting for GPS</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Symptom Checker -->
+      <div class="bg-white dark:bg-[#272626] rounded-3xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm">
+        <h2 class="font-['Poppins'] font-600 text-base text-[#1a1a2e] dark:text-white mb-4 flex items-center gap-2">
+          <svg class="text-[#0078FF] shrink-0" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+          </svg>
+          Symptom Checklist
+        </h2>
+        <div class="grid sm:grid-cols-2 gap-2.5 mb-4">
+          <button type="button" class="symptom-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left bg-gray-50 dark:bg-[#1D1F29] border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400" data-symptom="chest">
+            <div class="w-4 h-4 rounded-full border-2 flex-shrink-0 border-gray-300 dark:border-gray-600"></div>
+            Chest Pain
+          </button>
+          <button type="button" class="symptom-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left bg-gray-50 dark:bg-[#1D1F29] border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400" data-symptom="breath">
+            <div class="w-4 h-4 rounded-full border-2 flex-shrink-0 border-gray-300 dark:border-gray-600"></div>
+            Breathing Difficulty
+          </button>
+          <button type="button" class="symptom-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left bg-gray-50 dark:bg-[#1D1F29] border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400" data-symptom="bleed">
+            <div class="w-4 h-4 rounded-full border-2 flex-shrink-0 border-gray-300 dark:border-gray-600"></div>
+            Severe Bleeding
+          </button>
+          <button type="button" class="symptom-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left bg-gray-50 dark:bg-[#1D1F29] border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400" data-symptom="unconscious">
+            <div class="w-4 h-4 rounded-full border-2 flex-shrink-0 border-gray-300 dark:border-gray-600"></div>
+            Unconscious Person
+          </button>
+          <button type="button" class="symptom-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left bg-gray-50 dark:bg-[#1D1F29] border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400" data-symptom="burn">
+            <div class="w-4 h-4 rounded-full border-2 flex-shrink-0 border-gray-300 dark:border-gray-600"></div>
+            Burn Injury
+          </button>
+          <button type="button" class="symptom-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left bg-gray-50 dark:bg-[#1D1F29] border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400" data-symptom="fracture">
+            <div class="w-4 h-4 rounded-full border-2 flex-shrink-0 border-gray-300 dark:border-gray-600"></div>
+            Fracture / Bone
+          </button>
+        </div>
+        <button
+          type="button"
+          id="symptom-analyze"
+          class="w-full py-3 bg-[#0078FF] hover:bg-[#0B57D0] disabled:opacity-40 text-white rounded-2xl font-['Poppins'] font-600 text-sm transition-colors flex items-center justify-center gap-2"
+          disabled
+        >
+          Analyze Symptoms
+        </button>
+
+        <div id="symptom-result" class="mt-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800/50 rounded-2xl p-4 fade-in-up page-hidden">
+          <div id="symptom-result-body" class="text-sm text-red-800 dark:text-red-200 leading-relaxed"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right column -->
+    <div class="space-y-5">
+
+      <!-- Nearest Hospitals -->
+      <div class="bg-white dark:bg-[#272626] rounded-3xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm">
+        <h2 class="font-['Poppins'] font-600 text-base text-[#1a1a2e] dark:text-white mb-4 flex items-center gap-2">
+          <svg class="text-[#0078FF] shrink-0" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+          </svg>
+          Nearest Hospitals
+        </h2>
+
+        <div class="mb-4">
+          <label class="text-xs text-gray-500 dark:text-gray-400 mb-1.5 block font-medium">Search radius</label>
+          <div class="flex gap-2 flex-wrap">
+            <button type="button" class="radius-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-radius="5">5 km</button>
+            <button type="button" class="radius-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all bg-[#0078FF] text-white" data-radius="10">10 km</button>
+            <button type="button" class="radius-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-radius="15">15 km</button>
+            <button type="button" class="radius-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-radius="25">25 km</button>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="find-hospitals"
+          class="w-full py-3 bg-[#0078FF] hover:bg-[#0B57D0] text-white rounded-2xl font-['Poppins'] font-600 text-sm transition-colors mb-4 flex items-center justify-center gap-2"
+        >
+          <svg class="shrink-0" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span>Find Hospitals within <span id="find-hospitals-radius">10</span> km</span>
+        </button>
+
+        <div id="hospital-list" class="space-y-3"></div>
+      </div>
+
+      <!-- Emergency History -->
+      <div class="bg-white dark:bg-[#272626] rounded-3xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm">
+        <h2 class="font-['Poppins'] font-600 text-base text-[#1a1a2e] dark:text-white mb-4 flex items-center gap-2">
+          <svg class="text-gray-400 shrink-0" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          Emergency History
+        </h2>
+        <div id="emergency-history-list" class="space-y-3">
+          <p class="text-xs text-gray-400 text-center py-2">Loading…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

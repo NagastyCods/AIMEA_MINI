@@ -1,0 +1,131 @@
+<div class="bg-[#F8F9FA] dark:bg-[#1D1F29] min-h-[calc(100vh-64px)] flex flex-col">
+  <div class="max-w-4xl mx-auto w-full flex-1 flex flex-col px-4 py-6 gap-4">
+
+    <div class="bg-white dark:bg-[#272626] rounded-3xl p-5 flex items-center gap-4 border border-gray-100 dark:border-gray-800 shadow-sm">
+      <div class="w-12 h-12 bg-gradient-to-br from-[#0078FF] to-[#0D47A1] rounded-2xl flex items-center justify-center shadow-sm">
+        <svg class="text-white shrink-0" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611l-1.605.267a9 9 0 01-8.02-2.693L5 14.5m14.8.8L18 12M5 14.5L3 12"/>
+        </svg>
+      </div>
+      <div class="flex-1">
+        <h1 class="font-['Poppins'] font-600 text-base text-[#1a1a2e] dark:text-white">AIMEA Medical AI</h1>
+        <div class="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
+          <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+          Online — Ready to assist
+        </div>
+      </div>
+      <div class="text-right hidden sm:block">
+        <p class="text-xs text-gray-400 dark:text-gray-500">Emergency?</p>
+        <a href="tel:911" class="text-sm font-['Poppins'] font-600 text-[#FF4757]">Call 911</a>
+      </div>
+    </div>
+
+    <div class="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/50 rounded-2xl px-4 py-3 flex items-start gap-3">
+      <svg class="text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5 shrink-0" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+      </svg>
+      <p class="text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
+        <strong>Medical Disclaimer:</strong> AIMEA provides AI-assisted guidance only and is not a substitute for professional medical advice. In life-threatening situations, always call 911 or your local emergency number immediately.
+      </p>
+    </div>
+
+    <div class="flex gap-2 flex-wrap">
+      <button type="button" class="quick-prompt text-xs px-3 py-1.5 bg-white dark:bg-[#272626] border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 rounded-xl hover:border-[#0078FF] hover:text-[#0078FF] dark:hover:border-[#60A5FA] dark:hover:text-[#60A5FA] transition-all" data-prompt="I have chest pain and shortness of breath">I have chest pain and shortness of breath</button>
+      <button type="button" class="quick-prompt text-xs px-3 py-1.5 bg-white dark:bg-[#272626] border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 rounded-xl hover:border-[#0078FF] hover:text-[#0078FF] dark:hover:border-[#60A5FA] dark:hover:text-[#60A5FA] transition-all" data-prompt="Someone is unconscious and not breathing">Someone is unconscious and not breathing</button>
+      <button type="button" class="quick-prompt text-xs px-3 py-1.5 bg-white dark:bg-[#272626] border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 rounded-xl hover:border-[#0078FF] hover:text-[#0078FF] dark:hover:border-[#60A5FA] dark:hover:text-[#60A5FA] transition-all" data-prompt="Deep cut with heavy bleeding">Deep cut with heavy bleeding</button>
+      <button type="button" class="quick-prompt text-xs px-3 py-1.5 bg-white dark:bg-[#272626] border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 rounded-xl hover:border-[#0078FF] hover:text-[#0078FF] dark:hover:border-[#60A5FA] dark:hover:text-[#60A5FA] transition-all" data-prompt="Signs of a stroke">Signs of a stroke</button>
+    </div>
+
+    <div class="flex-1 bg-white dark:bg-[#272626] rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col min-h-0">
+      <div id="chat-messages" class="flex-1 overflow-y-auto p-5 space-y-4 max-h-[50vh]">
+        <div class="flex gap-3">
+          <div class="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 bg-gradient-to-br from-[#0078FF] to-[#0D47A1]">
+            <svg class="text-white shrink-0" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <div class="max-w-[80%] items-start flex flex-col gap-1">
+            <div class="px-4 py-3 rounded-2xl text-sm leading-relaxed bg-[#F0F4FF] dark:bg-[#1D1F29] text-gray-800 dark:text-gray-200 rounded-tl-sm border border-blue-100 dark:border-gray-700">
+              <span>Hello, I'm AIMEA — your AI medical emergency assistant. I can help you assess symptoms, provide first aid guidance, and connect you with emergency services. How can I help you today?</span>
+              <span class="block mt-1"><strong>Remember:</strong> For life-threatening emergencies, call 911 immediately.</span>
+            </div>
+            <p class="text-xs text-gray-400 dark:text-gray-500 px-1">Just now</p>
+          </div>
+        </div>
+
+        <div id="chat-loading" class="flex gap-3 page-hidden">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#0078FF] to-[#0D47A1] flex items-center justify-center flex-shrink-0">
+            <svg class="text-white shrink-0" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <div class="bg-[#F0F4FF] dark:bg-[#1D1F29] border border-blue-100 dark:border-gray-700 px-4 py-3 rounded-2xl rounded-tl-sm">
+            <div class="flex gap-1.5 items-center h-5">
+              <div class="w-2 h-2 bg-[#0078FF] rounded-full animate-bounce" style="animation-delay: 0s"></div>
+              <div class="w-2 h-2 bg-[#0078FF] rounded-full animate-bounce" style="animation-delay: 0.15s"></div>
+              <div class="w-2 h-2 bg-[#0078FF] rounded-full animate-bounce" style="animation-delay: 0.3s"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="chat-upload-preview" class="mx-5 mb-3 page-hidden">
+        <div class="inline-flex items-center gap-3 rounded-2xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-900/20 p-2 pr-9 relative">
+          <div class="w-16 h-16 rounded-xl overflow-hidden border-2 border-[#0078FF]">
+            <img id="chat-upload-preview-img" src="" alt="Selected injury photo preview" class="w-full h-full object-cover"/>
+          </div>
+          <div>
+            <p id="chat-upload-name" class="text-xs font-semibold text-[#1a1a2e] dark:text-white max-w-[180px] truncate">Injury photo</p>
+            <p id="chat-upload-size" class="text-[11px] text-gray-500 dark:text-gray-400">Ready to analyze</p>
+          </div>
+          <button type="button" id="chat-upload-clear" class="absolute top-2 right-2 w-5 h-5 bg-[#FF4757] text-white rounded-full flex items-center justify-center" aria-label="Remove upload">
+            <svg class="shrink-0" width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <label class="flex items-start gap-2 mt-2 text-[11px] text-gray-500 dark:text-gray-400 max-w-xl">
+          <input id="chat-image-consent" type="checkbox" class="mt-0.5 rounded border-gray-300 text-[#0078FF] focus:ring-[#0078FF]" />
+          <span>I consent to this medical image being securely stored for authorized admin review for up to 30 days. Do not upload an image you do not have permission to share.</span>
+        </label>
+      </div>
+
+      <div class="p-4 border-t border-gray-100 dark:border-gray-800">
+        <div id="chat-compose-dropzone" class="flex items-end gap-3 rounded-2xl transition-colors">
+          <div class="flex-1 bg-gray-50 dark:bg-[#1D1F29] border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden focus-within:border-[#0078FF] focus-within:ring-2 focus-within:ring-[#0078FF]/20 transition-all">
+            <textarea
+              id="chat-input"
+              placeholder="Describe symptoms, injury, or medical question…"
+              rows="2"
+              class="w-full px-4 py-3 bg-transparent text-sm text-gray-900 dark:text-white placeholder-gray-400 resize-none focus:outline-none"
+            ></textarea>
+            <div class="flex items-center gap-1 px-3 pb-2">
+              <input id="chat-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden"/>
+              <button type="button" id="chat-file-trigger" class="inline-flex items-center gap-1.5 px-2 py-1.5 text-gray-500 hover:text-[#0078FF] transition-colors rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/20" title="Upload an injury photo">
+                <svg class="shrink-0" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                </svg>
+                <span class="text-xs font-medium">Upload injury photo</span>
+              </button>
+              <button type="button" id="chat-mic" class="p-1.5 text-gray-400 hover:text-[#0078FF] transition-colors rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/20" title="Voice input">
+                <svg class="shrink-0" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+                </svg>
+              </button>
+              <span class="text-xs text-gray-300 dark:text-gray-600 ml-auto">PNG, JPG, WebP · drag &amp; drop</span>
+            </div>
+          </div>
+          <button
+            type="button"
+            id="chat-send"
+            class="w-12 h-12 bg-[#0078FF] hover:bg-[#0B57D0] disabled:opacity-40 text-white rounded-2xl flex items-center justify-center flex-shrink-0 transition-colors shadow-sm shadow-blue-200 dark:shadow-blue-900/40"
+          >
+            <svg class="shrink-0" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
