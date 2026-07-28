@@ -1,0 +1,7 @@
+documentation/
+screenshots/
+node_modules/
+.env
+.env.*
+*.docx
+*.pdf

@@ -466,7 +466,8 @@ function initChat() {
   const chatHistory = [];
   const supportedImageTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
   const maxSourceBytes = 12 * 1024 * 1024;
-  const maxEncodedChars = 4_500_000;
+  // Keep the JSON request below Vercel's serverless body-size limit.
+  const maxEncodedChars = 3_000_000;
 
   loadPlatformSettings().then(() => {
     if (!platformSettings.aiChatEnabled) {

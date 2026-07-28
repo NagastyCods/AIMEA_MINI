@@ -1,11 +1,16 @@
 {
   "name": "aimea_mini",
   "version": "1.0.0",
+  "private": true,
   "main": "server.js",
   "type": "module",
   "scripts": {
     "test": "node scripts/test.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "vercel-build": "npm test"
+  },
+  "engines": {
+    "node": "22.x"
   },
   "author": "",
   "license": "ISC",

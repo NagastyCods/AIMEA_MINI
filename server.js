@@ -36,12 +36,39 @@ import {
 import { maintenanceMiddleware, emergencyEnabledMiddleware } from "./lib/maintenance.js";
 import { rateLimit } from "./lib/rate-limit.js";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const app = express();
-const PORT = process.env.PORT;
+const PORT = Number(process.env.PORT) || 3000;
 
-app.use(express.json({ limit: "6mb" }));
+app.disable("x-powered-by");
+app.use(express.json({ limit: "4mb" }));
 app.use(express.static(path.join(__dirname, "public")));
+
+let initializationPromise;
+
+function initializeApplication() {
+  if (!initializationPromise) {
+    initializationPromise = (async () => {
+      assertAdminConfigured();
+      return connectMongo();
+    })().catch((error) => {
+      initializationPromise = undefined;
+      throw error;
+    });
+  }
+  return initializationPromise;
+}
+
+app.use("/api", async (_req, res, next) => {
+  try {
+    await initializeApplication();
+    next();
+  } catch (error) {
+    console.error("Application initialization failed:", error);
+    res.status(503).json({ error: "Service temporarily unavailable" });
+  }
+});
 
 app.use("/api", maintenanceMiddleware);
 
@@ -190,7 +217,7 @@ app.post("/api/chat", chatRateLimit, userAuthMiddleware, async (req, res) => {
   if (rawImage && !validImagePattern.test(rawImage)) {
     return res.status(400).json({ error: "Upload a valid JPG, PNG, WebP, or GIF image" });
   }
-  if (rawImage.length > 4_500_000) {
+  if (rawImage.length > 3_000_000) {
     return res.status(413).json({ error: "Image is too large. Upload a smaller image." });
   }
   const imageDataUrl = rawImage || null;
@@ -392,8 +419,7 @@ app.use((err, _req, res, _next) => {
 });
 
 async function start() {
-  assertAdminConfigured();
-  await connectMongo();
+  await initializeApplication();
   app.listen(PORT, () => {
     console.log(`AIMEA server running at http://localhost:${PORT}`);
     if (!process.env.OPENAI_API_KEY) {
@@ -405,7 +431,13 @@ async function start() {
   });
 }
 
-start().catch((err) => {
-  console.error("Failed to start server:", err);
-  process.exit(1);
-});
+const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__filename);
+
+if (!process.env.VERCEL && isDirectRun) {
+  start().catch((err) => {
+    console.error("Failed to start server:", err);
+    process.exit(1);
+  });
+}
+
+export default app;
